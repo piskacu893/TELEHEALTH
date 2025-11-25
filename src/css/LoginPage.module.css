@@ -1,0 +1,204 @@
+/* src/css/LoginPage.module.css (Animasi Ditambahkan) */
+
+.container {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #1de9b6, #00bfa5, #00acc1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  overflow: hidden; 
+}
+
+.loginCard {
+  background-color: white;
+  padding: 1rem 1rem; 
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 340px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.5rem 0; 
+}
+
+.logo {
+  width: 75px; 
+  height: 75px;
+  margin-bottom: 0.15rem;
+}
+
+.title {
+  color: #333;
+  font-size: 1.2rem; 
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.form {
+  width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #555;
+  font-weight: 600;
+  font-size: 0.69rem; 
+}
+
+.roleSelector {
+  display: flex;
+  gap: 0.4rem; 
+  margin-bottom: 0.6rem;
+}
+
+.roleButton {
+  flex: 1; 
+  padding: 0.2rem 0.3rem; 
+  line-height: 1.2; 
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  background-color: #fff;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roleButton strong {
+  display: block;
+  font-size: 0.6rem; 
+  color: #333;
+}
+
+.roleButton span {
+  font-size: 0.55rem; 
+  color: #777;
+}
+
+.roleButton.active {
+  border-color: #26a69a;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(38, 166, 154, 0.5);
+}
+
+.roleButton.active strong {
+  color: #333;
+}
+
+.formGroup {
+  margin-bottom: 1rem; 
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 0.4rem; 
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; 
+  font-size: 0.7rem; 
+}
+
+.input::placeholder {
+  color: #aaa;
+  font-size: 0.7rem; 
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.5rem; 
+  border: none;
+  border-radius: 6px;
+  background: #26a69a; 
+  color: white;
+  font-size: 0.75rem; 
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.4rem; 
+  transition: background 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #00897B;
+}
+
+.registerLink {
+  margin-top: 0.6rem; 
+  color: #00796B; 
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.65rem; 
+}
+
+.registerLink:hover {
+  text-decoration: underline;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.passwordWrapper .input {
+  padding-right: 2.5rem; 
+}
+
+.eyeIcon {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem; 
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #999; 
+  width: 16px;
+  height: 16px;
+}
+
+
+/* --- ANIMASI BARU DI SINI --- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Animasi untuk card */
+.loginCard.animated {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* 2. Animasi untuk konten di dalam card (bertahap) */
+.loginCard.animated .logo,
+.loginCard.animated .title,
+.loginCard.animated .form,
+.loginCard.animated .registerLink {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* 3. Atur penundaan (delay) */
+.loginCard.animated .logo {
+  animation-delay: 0.3s;
+}
+.loginCard.animated .title {
+  animation-delay: 0.4s;
+}
+.loginCard.animated .form {
+  animation-delay: 0.5s;
+}
+.loginCard.animated .registerLink {
+  animation-delay: 0.7s;
+}
+/* --- BATAS ANIMASI --- */

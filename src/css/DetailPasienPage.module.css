@@ -1,0 +1,539 @@
+/* src/css/DetailPasienPage.module.css (Aksi Cepat Diperbaiki) */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  margin: -2rem; 
+  padding: 2rem; 
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 1. Header (Aman) */
+/* ... (kode header aman, tidak perlu disalin ulang) ... */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.headerInfo h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.headerInfo p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.headerActions {
+  display: flex;
+  gap: 0.75rem;
+}
+.buttonPrimary {
+  background: #00CC5D;
+  color: white;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px -2px rgba(0, 204, 93, 0.4);
+}
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  font-size: 1.25rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #E5E7EB;
+  background-color: #fff;
+  color: #111827;
+}
+
+/* 2. Grid Konten (Aman) */
+/* ... (kode grid, card, penilaian aman) ... */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.card {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.cardTitle {
+  font-size: 1.1rem;
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.penilaianCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 0.75rem; 
+  background-color: #ffffff; 
+  border-color: #E5E7EB; 
+  padding: 1.5rem; 
+}
+.penilaianHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%; 
+  color: #111827;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.penilaianHeader .penilaianIcon { 
+  font-size: 1.25rem;
+  color: #10B981; 
+}
+.penilaianIconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px; 
+  height: 80px;
+  background-color: #E0F2F1; 
+  border-radius: 50%;
+  margin: 1rem 0; 
+}
+.penilaianIconWrapper svg {
+  font-size: 2.5rem; 
+  color: #10B981; 
+  stroke-width: 3;
+}
+.penilaianStatus {
+  text-align: center;
+}
+.statusRisiko {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #10B981; 
+}
+.statusNormal {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6B7280; 
+}
+.penilaianRekomendasi {
+  background-color: #E0F2F1; 
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  margin-top: 1rem; 
+  text-align: left;
+}
+.penilaianRekomendasi strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00796B; 
+}
+.penilaianRekomendasi p {
+  font-size: 0.85rem;
+  color: #00796B; 
+  margin: 0.25rem 0 0 0;
+  line-height: 1.4;
+}
+.penilaianCard.waspada {
+  background-color: #FFFBEB; 
+  border-color: #F59E0B;
+}
+.penilaianCard.waspada .penilaianHeader .penilaianIcon {
+  color: #F59E0B; 
+}
+.penilaianCard.waspada .penilaianIconWrapper {
+  background-color: #FEF3C7; 
+}
+.penilaianCard.waspada .penilaianIconWrapper svg {
+  color: #F59E0B; 
+}
+.penilaianCard.waspada .statusRisiko {
+  color: #F59E0B; 
+}
+.penilaianCard.waspada .penilaianRekomendasi {
+  background-color: #FEF3C7; 
+}
+.penilaianCard.waspada .penilaianRekomendasi strong,
+.penilaianCard.waspada .penilaianRekomendasi p {
+  color: #D97706; 
+}
+.penilaianCard.bahaya {
+  background-color: #FFF5F5;
+  border-color: #EF4444;
+}
+.penilaianCard.bahaya .penilaianHeader .penilaianIcon {
+  color: #EF4444;
+}
+.penilaianCard.bahaya .penilaianIconWrapper {
+  background-color: #FEE2E2;
+}
+.penilaianCard.bahaya .penilaianIconWrapper svg {
+  color: #EF4444;
+}
+.penilaianCard.bahaya .statusRisiko {
+  color: #EF4444;
+}
+.penilaianCard.bahaya .penilaianRekomendasi {
+  background-color: #FEE2E2;
+}
+.penilaianCard.bahaya .penilaianRekomendasi strong,
+.penilaianCard.bahaya .penilaianRekomendasi p {
+  color: #DC2626;
+}
+
+/* 3. Card Biometri (Aman) */
+/* ... (kode biometri aman) ... */
+.biometriContainer {
+  padding: 1.5rem;
+}
+.biometriMainTitle {
+  margin-bottom: 1.25rem;
+}
+.biometriMainTitle svg {
+  color: #3B82F6;
+}
+.biometriGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.biometriItem {
+  background-color: #F0FFF9;
+  border: 1px solid #10B981;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.biometriItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.biometriItemIcon {
+  width: 24px;
+  height: 24px;
+  background-color: #10B981;
+  border-radius: 50%;
+}
+.biometriItemTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 0.75rem;
+}
+.biometriItemTag {
+  background-color: #fff;
+  border: 1px solid #10B981;
+  color: #10B981;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+.biometriItem.waspada {
+  background-color: #FFFBEB; 
+  border-color: #F59E0B; 
+}
+.biometriItem.waspada .biometriItemIcon {
+  background-color: #F59E0B; 
+}
+.biometriItem.waspada .biometriItemTag {
+  background-color: #fff;
+  border-color: #F59E0B;
+  color: #F59E0B;
+}
+.biometriItem.bahaya {
+  background-color: #FFF5F5;
+  border-color: #EF4444;
+}
+.biometriItem.bahaya .biometriItemIcon {
+  background-color: #EF4444;
+}
+.biometriItem.bahaya .biometriItemTag {
+  background-color: #fff;
+  border-color: #EF4444;
+  color: #EF4444;
+}
+.biometriItemValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0.5rem 0 0.25rem 0;
+}
+.biometriItemValue .unit {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6B7280;
+  margin-left: 0.25rem;
+}
+.biometriItemSubtext {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #EF4444;
+  margin: 0;
+}
+.biometriItemNormal {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #6B7280;
+  margin: 0;
+}
+.statusTag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.25rem;
+}
+.statusTag.green { background-color: #e8f5e9; color: #4caf50; }
+.statusTag.orange { background-color: #fff3e0; color: #ff9800; }
+.statusTag.red { background-color: #ffebee; color: #f44336; }
+
+/* 4. Card Penilaian & Tindakan (Aman) */
+/* ... (kode risiko tindakan aman) ... */
+.risikoTindakanTitle {
+  color: #10B981;
+}
+.risikoTindakanList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.risikoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  background-color: #F0FFF9;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.risikoItem.yellow {
+  background-color: #FFFBEB;
+}
+.risikoItem.red {
+  background-color: #FFF5F5;
+}
+.risikoDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dotGreen { background-color: #10B981; }
+.dotYellow { background-color: #F59E0B; }
+.dotRed { background-color: #EF4444; } 
+.risikoTag {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6B7280;
+  background-color: #E5E7EB;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+.risikoTag.tagOrange {
+  color: #F97316;
+  background-color: #FFE4E6;
+}
+.risikoTag.tagRed {
+  color: #EF4444;
+  background-color: #FEE2E2;
+}
+
+/* --- PERBAIKAN DI SINI --- */
+
+/* 5. Card Aksi Cepat */
+.aksiCepatButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Style Tombol Dasar (Polos/Abu-abu) */
+.aksiButton {
+  background-color: #F9FAFB; /* Abu-abu muda */
+  border: 2px solid #E5E7EB; /* Border tebal */
+  color: #111827; /* Teks hitam */
+  padding: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+.aksiButton:hover {
+  background-color: #F3F4F6;
+}
+
+/* Tombol Solid Hijau (Untuk Halaman Bahaya) */
+.aksiGreenSolid {
+  background-color: #00CC5D;
+  border-color: #00CC5D;
+  color: #fff;
+}
+.aksiGreenSolid:hover {
+  background-color: #00B351;
+}
+
+/* Tombol Outline Hijau (Untuk Halaman Normal/Waspada) */
+.aksiGreen {
+  border-color: #10B981;
+  color: #10B981;
+}
+.aksiGreen:hover {
+  background-color: #F0FFF9;
+  border-color: #10B981;
+}
+
+/* Tombol Outline Biru */
+.aksiBlue {
+  border-color: #3B82F6;
+  color: #3B82F6;
+}
+.aksiBlue:hover {
+  background-color: #EFF6FF;
+  border-color: #3B82F6;
+}
+
+/* Tombol Outline Ungu */
+.aksiPurple {
+  border-color: #ab47bc;
+  color: #ab47bc;
+}
+.aksiPurple:hover {
+  background-color: #f3e5f5;
+  border-color: #ab47bc;
+}
+
+.aksiButtonJadwal {
+  grid-column: 1 / -1; 
+}
+/* --- BATAS PERBAIKAN --- */
+
+
+/* 6. Card Timeline (Aman) */
+/* ... (kode timeline aman) ... */
+.riwayatSubGroup {
+  margin-bottom: 1.5rem;
+}
+.riwayatSubGroup:last-child {
+  margin-bottom: 0;
+}
+.riwayatSubGroup > strong {
+  font-size: 0.9rem;
+  color: #6B7280; 
+}
+.riwayatList {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.riwayatItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB; 
+}
+.riwayatIcon {
+  font-size: 1.25rem;
+  color: #6B7280; 
+}
+.riwayatInfo strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #111827; 
+}
+.riwayatInfo span {
+  font-size: 0.85rem;
+  color: #6B7280; 
+}
+.riwayatItemRujukan {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+}
+.riwayatItemRujukan .riwayatIcon {
+  color: #f59e0b;
+}
+
+/* 7. RESPONSIVE (Aman) */
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: 1.5rem;
+    margin: -2rem; 
+  }
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .headerActions {
+    width: 100%;
+  }
+  .headerActions button {
+    flex-grow: 1; 
+    justify-content: center;
+  }
+  .headerActions .iconButton {
+    flex-grow: 0; 
+  }
+  .mainGrid,
+  .biometriGrid,
+  .aksiCepatButtons,
+  .ringkasanCard { 
+    grid-template-columns: 1fr;
+  }
+  .ringkasanCard {
+    grid-template-areas: 
+      "title"
+      "kiri"
+      "kanan";
+    gap: 1.5rem; 
+  }
+  .kirimButton {
+    margin-top: 0.5rem;
+  }
+}

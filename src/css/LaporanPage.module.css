@@ -1,0 +1,188 @@
+/* src/css/LaporanPage.module.css (Date Picker Ditambahkan) */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  margin: -2rem; 
+  padding: 2rem; 
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 1. Header (Aman) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.header p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+.buttonPrimary {
+  background: #00CC5D;
+  color: white;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px -2px rgba(0, 204, 93, 0.4);
+}
+
+/* 2. Stat Cards (Aman) */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.statCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.statInfo p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+.statInfo strong {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+  display: block;
+  margin-top: 0.25rem;
+}
+.statInfo .percentage {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  display: block;
+}
+.percentage.green { color: #10B981; }
+.percentage.red { color: #EF4444; }
+.percentage.blue { color: #3B82F6; }
+.percentage.purple { color: #8B5CF6; }
+.statIcon {
+  font-size: 2rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iconGreen { background-color: #E0F2F1; color: #10B981; }
+.iconRed { background-color: #FFF5F5; color: #EF4444; }
+.iconBlue { background-color: #EFF6FF; color: #3B82F6; }
+.iconPurple { background-color: #F5F3FF; color: #8B5CF6; }
+
+/* 3. Filter Card */
+.filterCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-grow: 1;
+}
+.formGroup label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+.formGroup select,
+.formGroup input {
+  /* Ini adalah style untuk <select> dan <input> LAMA */
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  background-color: #F9FAFB;
+}
+
+/* --- STYLE BARU UNTUK DATE PICKER --- */
+.datePickerInput {
+  /* Terapkan style yang sama seperti input/select */
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  background-color: #F9FAFB;
+  font-family: inherit; /* Pastikan font-nya sama */
+}
+/* --- BATAS STYLE BARU --- */
+
+.mulaiButton {
+  background: #00CC5D;
+  color: white;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0; 
+}
+
+/* 4. Chart Card */
+.chartCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* 5. Responsive */
+@media (max-width: 1024px) {
+  .statGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .statGrid {
+    grid-template-columns: 1fr;
+  }
+  .filterCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

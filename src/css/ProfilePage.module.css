@@ -1,0 +1,178 @@
+/* src/css/ProfilePage.module.css (Style Edit Ditambahkan) */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  margin: -2rem; 
+  padding: 2rem; 
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* 1. Header (Aman) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 {
+  margin: 0;
+  color: #111827;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.header p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+.logoutButton {
+  background: #EF4444; 
+  color: white;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.4);
+}
+.logoutButton:hover {
+  background-color: #DC2626; 
+}
+
+/* 2. Card Profil (Aman) */
+.profileCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+.cardTitle {
+  font-size: 1.1rem;
+  color: #111827;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cardTitle svg {
+  color: #6B7280;
+}
+.editButton {
+  background-color: #fff;
+  color: #111827;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.editButton:hover {
+  background-color: #F9FAFB;
+}
+
+/* 3. Info Dokter (Aman) */
+.profileInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.profileAvatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1de9b6, #00bfa5, #00acc1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.profileName {
+  display: flex;
+  flex-direction: column;
+}
+.profileName strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+.profileName span {
+  font-size: 0.9rem;
+  color: #6B7280;
+}
+
+/* --- PERBAIKAN DI SINI --- */
+
+/* 4. Form Grid */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.fullWidth {
+  grid-column: 1 / -1; 
+}
+.formGroup label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Ini adalah style default (disabled) */
+.formGroup input {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  background-color: #F9FAFB;
+  color: #111827;
+  opacity: 1; 
+  cursor: not-allowed;
+}
+
+/* Style baru saat input TIDAK disabled (bisa diedit) */
+.formGroup input:not(:disabled) {
+  background-color: #ffffff;
+  cursor: text;
+  border-color: #D1D5DB; /* Border sedikit lebih gelap */
+}
+
+/* Style saat input-nya di-klik (focus) */
+.formGroup input:not(:disabled):focus {
+  outline: none;
+  border-color: #00CC5D;
+  background-color: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 204, 93, 0.2);
+}
+/* --- BATAS PERBAIKAN --- */

@@ -1,0 +1,594 @@
+/* src/css/Dashboard.module.css (Perbaikan Card Pasien Baru & Alignment) */
+
+/* -- WARNA -- */
+:root {
+  --color-primary: #1de9b6;
+  --color-primary-dark: #00796B;
+  --color-green-light: #e0f2f1;
+  --color-text-dark: #213547;
+  --color-text-light: #555;
+  --color-bg-light: #f4f7f6;
+  --color-border: #e0e0e0;
+}
+
+/* --- 1. LAYOUT UTAMA --- */
+.layoutContainer {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  transition: grid-template-columns 0.3s ease;
+  position: relative;
+}
+
+.mainContent {
+  background-color: var(--color-bg-light);
+  padding: 2rem;
+  overflow-y: auto;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* --- 2. SIDEBAR (AMAN) --- */
+.sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid var(--color-border);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.3s ease, transform 0.3s ease;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+}
+.sidebarTop {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem 1.25rem 1rem 1.25rem; 
+  gap: 0.0rem; 
+  min-height: 80px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.sidebarLogo {
+  width: 70px; 
+  height: 70px;
+  flex-shrink: 0;
+}
+.sidebarBrand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.brandTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+}
+.brandSubtitle {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-light);
+}
+.menuNav {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0 1.25rem;
+  padding-bottom: 1rem;
+}
+.menuNav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.menuItem, .menuItemActive {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.menuItem:hover {
+  background-color: var(--color-bg-light);
+}
+.menuItemActive {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background-color: #00CC5D;
+  color: white;
+  box-shadow: 0 4px 12px -2px rgba(0, 204, 93, 0.4);
+}
+.menuText {
+  opacity: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.sidebarBottom {
+  margin-top: auto;
+  padding: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  box-sizing: border-box;
+}
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.userAvatar {
+  background: linear-gradient(135deg, #1de9b6, #00bfa5, #00acc1);
+  color: white;
+  border-radius: 8px; 
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.userName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.userRole {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+}
+.sidebar[data-sidebar-open="false"] .sidebarBrand,
+.sidebar[data-sidebar-open="false"] .menuText,
+.sidebar[data-sidebar-open="false"] .userInfo {
+  opacity: 0;
+  transform: translateX(-20px);
+  width: 0;
+  display: none;
+}
+.sidebar[data-sidebar-open="false"] .menuItem,
+.sidebar[data-sidebar-open="false"] .menuItemActive {
+  justify-content: center;
+}
+.sidebar[data-sidebar-open="false"] .sidebarTop {
+  justify-content: center;
+  padding: 1.5rem;
+}
+.sidebar[data-sidebar-open="false"] .userProfile {
+  justify-content: center;
+}
+
+/* --- 3. DASHBOARD CONTENT (AMAN) --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; 
+  margin-bottom: 1.8rem;
+}
+.header h2 { 
+  margin: 0; 
+  color: var(--color-text-dark);
+  font-size: 2rem; 
+  font-weight: 700;
+  line-height: 1.2;
+}
+.header p { 
+  margin: 0; 
+  color: var(--color-text-light); 
+  font-size: 0.9rem; 
+}
+.headerDate { 
+  text-align: right; 
+}
+.headerDate p {
+  margin: 0;
+  font-size: 0.8rem; 
+  color: var(--color-text-light);
+}
+.headerDate strong { 
+  color: #00CC5D; 
+  font-size: 1rem; 
+  font-weight: 700;
+}
+.statCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem; 
+  margin-bottom: 1.8rem; 
+}
+.statCard {
+  color: white;
+  padding: 1.2rem 1.2rem; 
+  border-radius: 12px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.statCard p { 
+  margin: 0; 
+  font-size: 0.95rem; 
+  font-weight: 500;
+  opacity: 0.9; 
+}
+.statCard strong { 
+  font-size: 2.2rem; 
+  margin-top: 0.2rem; 
+  display: block; 
+  line-height: 1.2; 
+}
+.statIcon { 
+  font-size: 2.8rem; 
+  opacity: 0.8; 
+}
+.statCardGreen {
+  background: linear-gradient(135deg, #1de9b6, #00CC5D);
+  box-shadow: 0 6px 15px rgba(0, 204, 93, 0.2); 
+}
+.statCardRed {
+  background: linear-gradient(135deg, #ef5350, #e53935);
+  box-shadow: 0 6px 15px rgba(239, 83, 80, 0.2);
+}
+.statCardBlue {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5);
+  box-shadow: 0 6px 15px rgba(66, 165, 245, 0.2);
+}
+.statCardPurple {
+  background: linear-gradient(135deg, #ab47bc, #8e24aa);
+  box-shadow: 0 6px 15px rgba(171, 71, 188, 0.2);
+}
+.contentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chartContainer,
+.analysisBox {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.analysisBox { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1rem; 
+}
+.analysisBox strong { 
+  font-size: 1.1rem; 
+  color: var(--color-text-dark); 
+}
+.analysisButton, .analysisButtonSecondary {
+  padding: 0.85rem 1rem; 
+  border-radius: 12px; 
+  border: 2px solid; 
+  cursor: pointer;
+  font-size: 0.95rem; 
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  transition: background-color 0.2s ease;
+  background-color: #ffffff;
+}
+.analysisButton { 
+  color: #1e88e5;
+  border-color: #1e88e5;
+}
+.analysisButton:hover {
+  background-color: #e3f2fd;
+}
+.analysisButtonSecondary { 
+  color: #ab47bc;
+  border-color: #ab47bc;
+}
+.analysisButtonSecondary:hover {
+  background-color: #f3e5f5;
+}
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.chartHeader strong { font-size: 1.1rem; color: var(--color-text-dark); }
+.chartHeader p { margin: 0; text-align: right; font-size: 1.25rem; font-weight: 700; }
+.chartHeader p span { display: block; font-size: 0.8rem; font-weight: 400; color: green; }
+
+
+/* --- PERBAIKAN PASIEN BARU DI SINI --- */
+
+/* PERBAIKAN 1: Jadikan .patientList sebagai card */
+.patientList {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.patientList h3 { 
+  font-size: 1.1rem; 
+  color: var(--color-text-dark); 
+  margin-top: 0; 
+  margin-bottom: 0.5rem; /* Jarak judul ke baris pertama */
+}
+
+/* .patientRow sekarang adalah item di dalam list */
+.patientRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0; /* Padding vertikal, 0 horizontal */
+  border-bottom: 1px solid var(--color-border);
+  /* Hapus style card dari sini */
+}
+.patientRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.patientInfo { 
+  display: flex; 
+  align-items: center; 
+  gap: 1rem; 
+}
+
+/* Avatar kembali ke desain (kotak tumpul gradient) */
+.patientAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px; 
+  background: linear-gradient(135deg, #1de9b6, #00CC5D);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.patientInfo strong { 
+  font-size: 1rem; 
+  color: var(--color-text-dark); 
+}
+.patientInfo p { 
+  font-size: 0.85rem; 
+  color: var(--color-text-light); 
+  margin: 0; 
+}
+.patientStatus {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: right;
+}
+.detailLink {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.detailLink:hover {
+  color: var(--color-primary-dark);
+}
+.detailLink span {
+  display: block;
+}
+
+/* PERBAIKAN 2: Sejajarkan tag status */
+.statusTag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0; 
+  padding: 0.3rem 0.8rem; 
+  border-radius: 20px; 
+  background-color: #eee;
+  
+  /* Ini akan mensejajarkan semua tag */
+  min-width: 110px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.statusTag.green { background-color: #e8f5e9; color: #4caf50; }
+.statusTag.orange { background-color: #fff3e0; color: #ff9800; }
+.statusTag.red { background-color: #ffebee; color: #f44336; }
+/* --- BATAS PERBAIKAN --- */
+
+
+/* --- 4. RESPONSIVE (AMAN) --- */
+.mobileToggle {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1.5rem;
+  z-index: 1001;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--color-text-light);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+@media (max-width: 1024px) {
+  .layoutContainer {
+    grid-template-columns: 80px 1fr;
+  }
+  .layoutContainer[data-sidebar-open="true"] {
+    grid-template-columns: 260px 1fr;
+  }
+  .mobileToggle {
+    display: block;
+  }
+  .statCardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .layoutContainer {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    transform: translateX(-100%);
+    width: 280px;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+  .sidebar[data-sidebar-open="true"] {
+    transform: translateX(0);
+  }
+  .layoutContainer[data-sidebar-open="true"] .backdrop {
+    display: block;
+  }
+  .mainContent {
+    padding: 1.5rem;
+    padding-top: 5rem;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .headerDate {
+    text-align: left;
+  }
+  .statCardsGrid {
+    grid-template-columns: 1fr;
+  }
+  /* PERBAIKAN RESPONSIVE PASIEN BARU */
+  .patientRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem; /* Beri padding saat di mode mobile */
+    border-bottom: 1px solid var(--color-border); /* Tetap ada border */
+  }
+  .patientRow:last-child {
+    border-bottom: 1px solid var(--color-border); /* Tetap ada border */
+  }
+  .patientStatus {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .statusTag {
+    display: inline-block;
+    margin-right: 1rem;
+    min-width: 100px; /* Sedikit lebih kecil di mobile */
+  }
+}
+
+/* --- TOMBOL MENU MOBILE (HAMBURGER) --- */
+.mobileToggle {
+  display: none; /* Default sembunyi di Desktop */
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 101; /* Di atas sidebar dan backdrop */
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 1.5rem;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- BACKDROP --- */
+.backdrop {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40; /* Di bawah sidebar */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.backdrop.show {
+  display: block;
+  opacity: 1;
+}
+
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 1024px) {
+  .statCardsGrid { grid-template-columns: repeat(2, 1fr); }
+  .contentGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  /* 1. Layout jadi 1 kolom */
+  .layoutContainer {
+    grid-template-columns: 1fr; 
+  }
+
+  /* 2. Sidebar Sembunyi */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px; /* Lebar sidebar HP */
+    transform: translateX(-100%); /* Geser ke kiri layar (hilang) */
+    box-shadow: none;
+    z-index: 50; /* Di atas konten */
+  }
+
+  /* 3. Sidebar Muncul (Class ini dipanggil dari React) */
+  .sidebar.open {
+    transform: translateX(0); /* Geser masuk ke layar */
+    box-shadow: 5px 0 25px rgba(0,0,0,0.2);
+  }
+
+  /* 4. Tampilkan Tombol Menu */
+  .mobileToggle {
+    display: flex;
+  }
+
+  /* 5. Sesuaikan Konten Utama */
+  .mainContent {
+    padding: 1.5rem;
+    padding-top: 5rem; /* Beri jarak atas agar tidak tertutup tombol menu */
+  }
+  
+  .header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .headerDate { text-align: left; margin-top: 0.5rem; }
+  
+  .statCardsGrid { grid-template-columns: 1fr; }
+  .patientRow { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+  .patientStatus { text-align: left; display: flex; justify-content: space-between; width: 100%; align-items: center; }
+}

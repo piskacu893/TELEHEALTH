@@ -1,0 +1,17 @@
+/* src/index.css (Versi PALING BERSIH) */
+
+/* Import Tailwind jika memang digunakan */
+@import "tailwindcss";
+
+/* Atur font dasar dan reset minimum */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  /* Tidak ada warna, background, atau display */
+}
+
+/* Tidak ada :root, tidak ada style global lain */
+/* File ini benar-benar bersih dan tidak mengganggu komponen */

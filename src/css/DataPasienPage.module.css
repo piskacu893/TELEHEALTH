@@ -1,0 +1,404 @@
+/* src/css/DataPasienPage.module.css (Full Code) */
+
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  
+  /* Latar belakang putih bersih */
+  background-color: #ffffff;
+  
+  /* Mengambil alih padding dari layout utama agar full */
+  margin: -2rem; 
+  padding: 2rem; 
+  
+  /* Mengatur tinggi dan scroll */
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* --- 1. HEADER --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.header p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 0.9rem;
+}
+
+.addPatientButton {
+  background: #00CC5D;
+  color: white;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px -2px rgba(0, 204, 93, 0.4);
+  transition: background 0.2s;
+}
+.addPatientButton:hover {
+  background: #00B351;
+}
+
+/* --- 2. STAT CARDS --- */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.statCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Shadow agar card terlihat nyata */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+}
+
+.statInfo p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6B7280;
+}
+
+.statInfo strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.statIconWrapper {
+  font-size: 1.5rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Warna Ikon Stat */
+.iconBlue { background-color: #EFF6FF; color: #3B82F6; }
+.iconGreen { background-color: #E0F2F1; color: #10B981; }
+.iconOrange { background-color: #FFF7ED; color: #F97316; }
+.iconRed { background-color: #FFF5F5; color: #EF4444; }
+
+
+/* --- 3. FILTER & SEARCH BAR --- */
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  gap: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.searchInput {
+  position: relative;
+  flex-grow: 1;
+}
+
+.searchInput svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6B7280;
+}
+
+.searchInput input {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem 0.6rem 2.5rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+.searchInput input:focus {
+  outline: none;
+  border-color: #00CC5D;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filterButton {
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  color: #6B7280;
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterButton.active {
+  background-color: #00CC5D;
+  color: #fff;
+  border-color: #00CC5D;
+}
+
+
+/* --- 4. PATIENT LIST (LAYOUT GRID RAPI) --- */
+.patientListContainer {
+  /* Wrapper saja */
+}
+
+.patientListContainer h3 {
+  font-size: 1.1rem;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.patientList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.patientCard {
+  background-color: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  
+  /* --- GRID SYSTEM UNTUK KESEJAJARAN --- */
+  display: grid;
+  /* Kolom 1: Avatar (50px)
+     Kolom 2: Nama & Umur (2fr)
+     Kolom 3: Minggu Kehamilan (1fr)
+     Kolom 4: Status Tag (120px - Fixed agar rata)
+     Kolom 5: Tgl Kunjungan (1.2fr)
+     Kolom 6: Tgl Selanjutnya (1.2fr)
+     Kolom 7: Aksi (100px - Rata kanan)
+  */
+  grid-template-columns: 50px 2fr 1fr 120px 1.2fr 1.2fr 100px;
+  align-items: center;
+  gap: 1rem;
+  /* ----------------------------------- */
+  
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.1s;
+}
+.patientCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.patientAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #10B981;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.patientDetails {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.patientDetails strong {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.patientDetails span {
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+.patientStatusTags {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+.statusTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 80px; /* Lebar minimum agar seragam */
+}
+.statusTag.green { background-color: #e8f5e9; color: #4caf50; }
+.statusTag.orange { background-color: #fff3e0; color: #ff9800; }
+.statusTag.red { background-color: #ffebee; color: #f44336; }
+
+.patientDates {
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.patientDates strong {
+  display: block;
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.8rem;
+  margin-bottom: 0.1rem;
+}
+
+.patientActions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: flex-end;
+}
+
+.patientActions a, .patientActions button {
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.actionLinkLihat { color: #00CC5D; }
+.actionLinkLihat:hover { text-decoration: underline; }
+
+.actionLinkEdit { color: #6B7280; }
+.actionLinkEdit:hover { color: #374151; }
+
+
+/* --- 5. PAGINATION --- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.pageButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #E5E7EB;
+  background-color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #374151;
+}
+
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageButton:not(:disabled):hover {
+  background-color: #F9FAFB;
+}
+
+.pageInfo {
+  font-size: 0.9rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+
+/* --- RESPONSIVE (Agar rapi di HP/Tablet) --- */
+@media (max-width: 1024px) {
+  .statGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .patientCard {
+    /* Ubah ke layout tumpuk/fleksibel di layar kecil */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  
+  .patientAvatar { margin-bottom: 0.5rem; }
+  
+  /* Tampilkan label untuk setiap kolom di mobile agar jelas */
+  .patientDetails, .patientDates, .patientStatusTags {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  
+  .patientActions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .statGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .filterButtons {
+    overflow-x: auto; /* Scroll samping untuk tombol filter */
+    padding-bottom: 0.5rem;
+  }
+}

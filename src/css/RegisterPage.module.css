@@ -1,0 +1,179 @@
+/* src/css/RegisterPage.module.css (Fix Scroll & Logo Besar) */
+
+.container {
+  min-height: 100vh;
+  width: 100%; /* Ganti 100vw ke 100% agar tidak scroll samping */
+  background: linear-gradient(135deg, #1de9b6, #00bfa5, #00acc1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Mencegah scroll kesamping */
+}
+
+.loginCard {
+  background-color: white;
+  padding: 2rem 1.5rem; /* Padding sedikit diperbesar agar lega */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  /* PERBAIKAN: Logo dibesarkan kembali */
+  width: 85px;
+  height: 85px;
+  margin-bottom: 1rem;
+}
+
+.title {
+  color: #333;
+  font-size: 1.5rem; /* Font judul sedikit dibesarkan agar seimbang */
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.form {
+  width: 100%;
+}
+
+/* Label Role */
+.labelRole {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #555;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.roleSelector {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.roleButton {
+  flex: 1;
+  padding: 0.6rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 10px;
+  background-color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roleButton strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #374151;
+  margin-bottom: 0.1rem;
+}
+
+.roleButton span {
+  font-size: 0.7rem;
+  color: #6B7280;
+}
+
+.roleButton.active {
+  border-color: #00CC5D;
+  background-color: #F0FDF4;
+  box-shadow: 0 2px 8px rgba(0, 204, 93, 0.15);
+}
+.roleButton.active strong { color: #00CC5D; }
+
+/* Grid Layout */
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 0.8rem; 
+}
+
+.formGroup {
+  margin-bottom: 0.8rem; 
+  width: 100%;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #374151;
+  font-weight: 600;
+  font-size: 0.85rem; 
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem 0.8rem; 
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 0.9rem; 
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #00CC5D;
+  box-shadow: 0 0 0 3px rgba(0, 204, 93, 0.1);
+}
+
+.input::placeholder {
+  color: #9CA3AF;
+  font-size: 0.8rem;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: #00CC5D;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.submitButton:hover {
+  background: #00B351;
+}
+
+.footerLink {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+.footerLink a {
+  color: #00CC5D;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.3rem;
+}
+
+.footerLink a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .formRow {
+    grid-template-columns: 1fr; 
+    gap: 0;
+  }
+  .loginCard {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+}
